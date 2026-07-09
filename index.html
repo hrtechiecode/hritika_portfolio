@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hritika Chaturvedi — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E1B17;
+    --bg-panel: #142822;
+    --bg-card: #17332B;
+    --line: #24453A;
+    --ink: #EDEDE3;
+    --ink-dim: #9DB5AC;
+    --amber: #E8A33D;
+    --green-ok: #6FCF97;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+  /* ---- top bar ---- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:var(--bg-panel);
+    position:sticky; top:0; z-index:10;
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{
+    font-family:var(--mono); font-weight:700; font-size:15px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--green-ok); display:inline-block;
+    box-shadow:0 0 8px var(--green-ok);}
+  .nav-links{display:flex; gap:22px; font-family:var(--mono); font-size:13px; color:var(--ink-dim);}
+  .nav-links a:hover{color:var(--amber);}
+
+  /* ---- hero ---- */
+  .hero{padding:64px 0 40px;}
+  .status-line{
+    font-family:var(--mono); font-size:13px; color:var(--green-ok);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .status-badge{
+    background:rgba(111,207,151,0.12); border:1px solid rgba(111,207,151,0.35);
+    padding:3px 10px; border-radius:4px; font-weight:700;
+  }
+  h1{
+    font-family:var(--mono); font-weight:800; font-size:clamp(30px,5vw,46px);
+    letter-spacing:-0.5px; margin-bottom:14px;
+  }
+  h1 span{color:var(--amber);}
+  .role{font-size:18px; color:var(--ink-dim); margin-bottom:22px; max-width:560px;}
+  .contact-row{display:flex; flex-wrap:wrap; gap:16px; font-family:var(--mono); font-size:13px;}
+  .contact-row a{
+    color:var(--ink); border:1px solid var(--line); padding:7px 12px; border-radius:6px;
+    background:var(--bg-panel); transition:0.15s;
+  }
+  .contact-row a:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* ---- endpoint sections ---- */
+  section.endpoint{border-top:1px solid var(--line); padding:44px 0;}
+  .ep-head{display:flex; align-items:baseline; gap:12px; margin-bottom:22px; flex-wrap:wrap;}
+  .method{
+    font-family:var(--mono); font-weight:800; font-size:13px;
+    padding:4px 9px; border-radius:4px; letter-spacing:0.5px;
+  }
+  .method.get{background:rgba(232,163,61,0.15); color:var(--amber); border:1px solid rgba(232,163,61,0.4);}
+  .ep-path{font-family:var(--mono); font-size:16px; color:var(--ink);}
+  .ep-title{font-family:var(--sans); font-weight:700; font-size:22px; margin-top:4px; width:100%; margin-top:8px;}
+
+  /* about */
+  .about-text{max-width:680px; color:var(--ink-dim); font-size:15.5px;}
+  .about-text strong{color:var(--ink); font-weight:600;}
+
+  /* experience */
+  .exp-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:8px;
+    padding:20px 22px; margin-bottom:16px;
+  }
+  .exp-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+  .exp-role{font-weight:700; font-size:15.5px;}
+  .exp-org{color:var(--amber); font-size:13.5px; font-family:var(--mono);}
+  .exp-date{font-family:var(--mono); font-size:12.5px; color:var(--ink-dim);}
+  .exp-card ul{margin-left:18px; color:var(--ink-dim); font-size:14.5px;}
+  .exp-card li{margin-bottom:6px;}
+
+  /* projects */
+  .proj-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:8px;
+    padding:22px; margin-bottom:18px;
+  }
+  .proj-head{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+  .proj-name{font-weight:700; font-size:16.5px;}
+  .proj-link{
+    font-family:var(--mono); font-size:12.5px; color:var(--bg); background:var(--amber);
+    padding:5px 11px; border-radius:5px; text-decoration:none; font-weight:700;
+  }
+  .proj-desc{color:var(--ink-dim); font-size:14.5px; margin-bottom:12px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--green-ok);
+    border:1px solid var(--line); padding:3px 9px; border-radius:20px;
+  }
+
+  /* skills */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px;}
+  .skill-group h4{
+    font-family:var(--mono); font-size:12.5px; color:var(--amber); text-transform:uppercase;
+    letter-spacing:1px; margin-bottom:10px;
+  }
+  .skill-group p{color:var(--ink-dim); font-size:14px;}
+
+  /* stats strip */
+  .stats-strip{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-top:24px;
+  }
+  .stat{background:var(--bg-panel); padding:18px; text-align:center;}
+  .stat .num{font-family:var(--mono); font-weight:800; font-size:24px; color:var(--amber);}
+  .stat .label{font-size:12px; color:var(--ink-dim); margin-top:4px;}
+
+  /* footer / contact */
+  .footer{border-top:1px solid var(--line); padding:44px 0 60px; text-align:center;}
+  .footer .status-line{justify-content:center;}
+  .footer-links{display:flex; justify-content:center; gap:18px; margin-top:18px; font-family:var(--mono); font-size:13px;}
+  .footer-note{margin-top:26px; color:var(--ink-dim); font-size:12.5px; font-family:var(--mono);}
+
+  @media(max-width:600px){
+    .nav-links{display:none;}
+    .exp-top{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> hritika.dev</div>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="status-line"><span class="status-badge">200 OK</span> server is up · open to work</div>
+    <h1>Hritika <span>Chaturvedi</span></h1>
+    <p class="role">Backend Developer building REST APIs with Java &amp; Spring Boot — JWT auth, role-based access, layered architecture, MySQL. B.Tech CSE, Class of 2026.</p>
+    <div class="contact-row">
+      <a href="mailto:hritikachaturvedi77@gmail.com">✉ hritikachaturvedi77@gmail.com</a>
+      <a href="tel:+919302916837">📞 +91 93029 16837</a>
+      <a href="https://www.linkedin.com/in/hritika-chaturvedi-376387269/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+      <a href="https://github.com/hrtechiecode" target="_blank" rel="noopener">💻 GitHub</a>
+      <a href="https://leetcode.com/u/h_chaturvedi/" target="_blank" rel="noopener">🧩 LeetCode</a>
+    </div>
+  </section>
+
+  <section class="endpoint" id="about">
+    <div class="ep-head">
+      <span class="method get">GET</span><span class="ep-path">/about</span>
+      <div class="ep-title">Summary</div>
+    </div>
+    <p class="about-text">
+      <strong>B.Tech Computer Science graduate (2026, CGPA 8.5/10)</strong> with hands-on experience building Java backend applications using Spring Boot and MySQL. Built 2 REST API projects with JWT authentication, role-based access control, and layered (Controller–Service–Repository) architecture. Solved <strong>180+ problems</strong> on LeetCode and GeeksforGeeks. Seeking an entry-level Java / Backend Developer role.
+    </p>
+    <div class="stats-strip">
+      <div class="stat"><div class="num">8.5</div><div class="label">CGPA / 10</div></div>
+      <div class="stat"><div class="num">180+</div><div class="label">DSA problems solved</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">Full REST API projects</div></div>
+      <div class="stat"><div class="num">20+</div><div class="label">Optimized SQL queries written</div></div>
+    </div>
+  </section>
+
+  <section class="endpoint" id="experience">
+    <div class="ep-head">
+      <span class="method get">GET</span><span class="ep-path">/experience</span>
+      <div class="ep-title">Work History</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Java Development Intern</div>
+          <div class="exp-org">ITM University &amp; Technova Pvt. Ltd.</div>
+        </div>
+        <div class="exp-date">Jun 2024 – Aug 2024</div>
+      </div>
+      <ul>
+        <li>Developed 10+ Java applications using OOP principles and the Collections Framework for inventory tracking and student data management.</li>
+        <li>Designed and executed 20+ optimized SQL queries (JOINs, GROUP BY, subqueries) for CRUD operations across 3+ relational tables, maintaining referential integrity via foreign keys.</li>
+        <li>Built JDBC-based backend modules and resolved 10+ runtime exceptions, improving application stability across 2 internal workflows.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">DSA and Java Tutor</div>
+          <div class="exp-org">Freelance</div>
+        </div>
+        <div class="exp-date">Jan 2023 – Jun 2023</div>
+      </div>
+      <ul>
+        <li>Taught 10+ students Java programming and Data Structures through structured sessions on arrays, stacks, queues, and recursion; students progressed to solving coding problems independently.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="endpoint" id="projects">
+    <div class="ep-head">
+      <span class="method get">GET</span><span class="ep-path">/projects</span>
+      <div class="ep-title">Academic Projects</div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-name">URL Shortening Service</div>
+        <a class="proj-link" href="https://github.com/hrtechiecode/URL_Shortner_Service" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <p class="proj-desc">
+        Full-stack URL shortener that converts long links into trackable short codes. Engineered a Base62 encoding scheme generating unique 6-character short codes (56.8B+ combinations) from auto-incremented DB IDs, with O(1) indexed MySQL lookups for redirection. Implements JWT-based stateless auth, URL expiration lifecycle (HTTP 410), global exception handling via @ControllerAdvice, and click-analytics tracking — exposed via REST APIs consumed by a React + Tailwind frontend.
+      </p>
+      <div class="tags">
+        <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span>
+        <span class="tag">JWT</span><span class="tag">MySQL</span><span class="tag">React</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-name">Grocery Management System — Backend REST API</div>
+        <a class="proj-link" href="https://github.com/hrtechiecode/Grocery_Management_System" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <p class="proj-desc">
+        Complete backend for managing users, products, shopping carts, and orders using a Controller-Service-Repository layered architecture. Implements JWT-based stateless auth with role-based access control (ADMIN/USER) — unauthorized access returns HTTP 403 with a structured JSON error. 5+ REST APIs tested via Postman (15+ test cases), on a normalized MySQL schema (4 tables, 3NF), with interactive docs via Swagger UI.
+      </p>
+      <div class="tags">
+        <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span>
+        <span class="tag">JWT</span><span class="tag">Swagger</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="endpoint" id="skills">
+    <div class="ep-head">
+      <span class="method get">GET</span><span class="ep-path">/skills</span>
+      <div class="ep-title">Technical Skills</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <p>Java</p>
+      </div>
+      <div class="skill-group">
+        <h4>Backend</h4>
+        <p>Spring Boot, Spring Security, JWT Authentication, REST API Development, RBAC, JDBC</p>
+      </div>
+      <div class="skill-group">
+        <h4>Database</h4>
+        <p>MySQL, SQL (Joins, Aggregations, Subqueries), Normalization (1NF–3NF), Indexing, CRUD</p>
+      </div>
+      <div class="skill-group">
+        <h4>Tools</h4>
+        <p>Git, GitHub, IntelliJ IDEA, Postman, Swagger UI, OpenAPI, Maven</p>
+      </div>
+      <div class="skill-group">
+        <h4>Core CS</h4>
+        <p>DSA, OOP, DBMS, Operating Systems, Computer Networks</p>
+      </div>
+      <div class="skill-group">
+        <h4>Certifications</h4>
+        <p>Java Programming &amp; DSA (Certificate), Programming in Java — NPTEL 2024, Java (Basic) — HackerRank</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="footer" id="contact">
+    <div class="status-line"><span class="status-badge">POST /contact</span> let's build something</div>
+    <p class="role" style="margin:0 auto; max-width:420px;">Open to entry-level Java / Backend Developer roles. Reach out — I reply fast.</p>
+    <div class="footer-links">
+      <a href="mailto:hritikachaturvedi77@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/hritika-chaturvedi-376387269/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/hrtechiecode" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://leetcode.com/u/h_chaturvedi/" target="_blank" rel="noopener">LeetCode</a>
+    </div>
+    <div class="footer-note">Gwalior, Madhya Pradesh, India</div>
+  </section>
+
+</div>
+
+</body>
+</html>
