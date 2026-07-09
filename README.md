@@ -2,8 +2,8 @@
 
 Personal portfolio site, styled like API documentation — every section is presented as an endpoint (`GET /about`, `GET /projects`, etc.), reflecting hands-on experience building REST APIs with Java and Spring Boot.
 
-🔗 **Live site:** https://hrtechiecode.github.io/hritika-portfolio/
-*(update this link to match your actual repo/Pages URL)*
+🔗 **Live site:**  https://hrtechiecode.github.io/hritika_portfolio/**
+
 
 ## About
 
